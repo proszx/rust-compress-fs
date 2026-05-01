@@ -1,0 +1,76 @@
+# Copyright 2024 RustFS Team
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+[package]
+name = "e2e_test"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+ftps = []
+
+[dependencies]
+rustfs-ecstore.workspace = true
+rustfs-common.workspace = true
+rustfs-rio.workspace = true
+flatbuffers.workspace = true
+futures.workspace = true
+rustfs-lock.workspace = true
+rustfs-protos.workspace = true
+rmp-serde.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tonic = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+rustfs-madmin.workspace = true
+rustfs-filemeta.workspace = true
+bytes.workspace = true
+serial_test = { workspace = true }
+aws-sdk-s3.workspace = true
+aws-config = { workspace = true }
+aws-smithy-http-client.workspace = true
+async-compression = { workspace = true, features = ["tokio", "bzip2", "xz"] }
+async-trait = { workspace = true }
+flate2.workspace = true
+http.workspace = true
+reqwest = { workspace = true }
+rustfs-signer.workspace = true
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+uuid = { workspace = true }
+urlencoding.workspace = true
+walkdir.workspace = true
+base64 = { workspace = true }
+rand = { workspace = true }
+chrono = { workspace = true }
+md5 = { workspace = true }
+sha2 = { workspace = true }
+astral-tokio-tar = { workspace = true }
+s3s.workspace = true
+zstd.workspace = true
+time.workspace = true
+suppaftp = { workspace = true, features = ["tokio", "rustls-aws-lc-rs"] }
+rcgen.workspace = true
+anyhow.workspace = true
+rustls.workspace = true
+zip.workspace = true
+clap.workspace = true

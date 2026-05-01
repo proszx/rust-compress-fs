@@ -1,0 +1,48 @@
+{{- if .Values.compression.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "rustfs.fullname" . }}-compression-policy
+  labels:
+    {{- include "rustfs.labels" . | nindent 4 }}
+data:
+  # Compression policies configuration
+  compression-policies.json: |
+    {
+      "policies": [
+        {
+          "name": "image-compression",
+          "fileTypes": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"],
+          "enabled": {{ .Values.compression.image.enabled }},
+          "strategy": "imagemagick",
+          "parameters": {
+            "quality": {{ .Values.compression.image.quality | default 80 }}
+          }
+        },
+        {
+          "name": "video-compression",
+          "fileTypes": [".mp4", ".avi", ".mov", ".mkv", ".wmv", ".flv"],
+          "enabled": {{ .Values.compression.video.enabled }},
+          "strategy": "ffmpeg",
+          "parameters": {
+            "crf": {{ .Values.compression.video.crf | default 28 }},
+            "preset": "{{ .Values.compression.video.preset | default "fast" }}"
+          }
+        },
+        {
+          "name": "document-compression",
+          "fileTypes": [".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx"],
+          "enabled": {{ .Values.compression.document.enabled }},
+          "strategy": "libreoffice",
+          "parameters": {
+            "format": "{{ .Values.compression.document.format | default "pdf" }}"
+          }
+        }
+      ],
+      "defaultPolicy": {
+        "minFileSize": "1MB",
+        "maxFileSize": "100MB",
+        "excludedPaths": ["/system/", "/temp/"]
+      }
+    }
+{{- end }}
